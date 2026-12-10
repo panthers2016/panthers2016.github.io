@@ -9,6 +9,8 @@
   --red: #d42a27;
   --red-dark: #b01f24;
   --accent: #b9c7f0;
+  --gold: #D9AA2A;
+  --gold-text: #FFD667;
   --forward-stripe: #d42a27;
   --defence-stripe: #CA980F;
   --heading-takeaways: #CA980F;
@@ -18,6 +20,14 @@
   --navy-ink: #0a1230;
   --danger-bg: #5c1118;
   --danger-border: #ef4444;
+  --switch-off-track: #c8ccd2;
+  --switch-off-ring: #b5bac2;
+  --switch-off-knob: #6b7280;
+  --switch-off-knob-border: #4b5563;
+  --switch-on-track: #D9AA2A;
+  --switch-on-ring: #CA980F;
+  --switch-on-knob: #7a5a08;
+  --switch-on-knob-border: #5c4306;
   --radius: 10px;
 }
 
@@ -61,9 +71,9 @@ body {
 
 img.team-logo {
   display: block;
-  height: 76px;
+  height: 72px;
   width: auto;
-  max-width: 96px;
+  max-width: 106px;
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.7));
@@ -72,7 +82,7 @@ img.team-logo {
 .brand-text h1 {
   margin: 0;
   font-size: 1.55rem;
-  color: #D9AA2A;
+  color: var(--gold);
   line-height: 1.2;
 }
 
@@ -116,6 +126,79 @@ img.team-logo {
   text-align: center;
 }
 
+.scope-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  background: var(--navy-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.scope-toggle-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scope-toggle-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  user-select: none;
+}
+
+.scope-switch {
+  --sw-w: 44px;
+  --sw-h: 24px;
+  --sw-pad: 2px;
+  --sw-knob: calc(var(--sw-h) - (var(--sw-pad) * 2));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: var(--sw-w);
+  height: var(--sw-h);
+  padding: var(--sw-pad);
+  border-radius: 999px;
+  border: 1.5px solid var(--switch-off-ring);
+  background: var(--switch-off-track);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.scope-switch:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.scope-switch-knob {
+  display: block;
+  width: var(--sw-knob);
+  height: var(--sw-knob);
+  border-radius: 50%;
+  background: var(--switch-off-knob);
+  border: 1px solid var(--switch-off-knob-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transform: translateX(0);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.scope-switch.is-on {
+  background: var(--switch-on-track);
+  border-color: var(--switch-on-ring);
+}
+
+.scope-switch.is-on .scope-switch-knob {
+  background: var(--switch-on-knob);
+  border-color: var(--switch-on-knob-border);
+  transform: translateX(calc(var(--sw-w) - var(--sw-knob) - (var(--sw-pad) * 2) - 3px));
+}
+
 .tab-bar {
   display: flex;
   gap: 0.5rem;
@@ -142,7 +225,7 @@ img.team-logo {
 
 .tab-btn.active {
   background: var(--red);
-  color: #FFD667;
+  color: var(--gold-text);
   border-color: var(--red);
   font-weight: 700;
 }
@@ -304,7 +387,6 @@ table[data-tab="gameDetails"] th[data-spacer="true"]:hover {
   cursor: default;
 }
 
-/* Summary tab color schema */
 table[data-tab="summary"] th[data-col="opponent"],
 table[data-tab="summary"] td[data-col="opponent"] {
   border-right: 2px solid var(--navy-dark);
@@ -378,7 +460,7 @@ th.sorted-col:hover {
 }
 
 tbody tr[data-player] td:first-child {
-  box-shadow: inset 4px 0 0 var(--forward-stripe);
+  box-shadow: inset 4px 0 0 #d42a27;
 }
 
 tbody tr[data-player="8"] td:first-child,
@@ -386,14 +468,13 @@ tbody tr[data-player="13"] td:first-child,
 tbody tr[data-player="24"] td:first-child,
 tbody tr[data-player="34"] td:first-child,
 tbody tr[data-player="64"] td:first-child {
-  box-shadow: inset 4px 0 0 var(--defence-stripe);
+  box-shadow: inset 4px 0 0 #CA980F;
 }
 
 tbody tr:hover {
   background: rgba(212, 42, 39, 0.22);
 }
 
-/* Special Teams centered card */
 .special-teams-card {
   background: var(--navy-card);
   border: 1px solid var(--border);
@@ -489,7 +570,6 @@ table.special-teams-mini-table.goals-against-theme tbody tr:hover {
   background-color: rgba(248, 113, 113, 0.34);
 }
 
-/* Scoring dual tables */
 .scoring-dual-tables {
   display: flex;
   flex-direction: column;
@@ -606,14 +686,13 @@ table.scoring-table.goals-for-theme tr.group-header-row th.group-spacer-th:nth-c
 
 table.scoring-table tr.group-header-row th.ice-group-th,
 table.scoring-table tr.group-header-row th.ice-group-th:hover {
-  background: #22357a;
+  background: #2c4396;
   color: var(--accent);
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
   letter-spacing: 0.04em;
 }
 
-/* Goalies dual tables */
 .goalies-dual-tables {
   display: flex;
   flex-direction: column;
@@ -746,17 +825,17 @@ table.goalies-game-table tr.group-header-row th.group-spacer-th:hover {
 
 table.goalies-game-table tr.group-header-row th.ice-group-th,
 table.goalies-game-table tr.group-header-row th.ice-group-th:hover {
-  background: #22357a;
+  background: #2c4396;
   color: var(--accent);
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
   letter-spacing: 0.04em;
 }
 
-table.goalies-game-table th[data-col="g1Sv"],
-table.goalies-game-table td[data-col="g1Sv"],
-table.goalies-game-table th[data-col="g93Sv"],
-table.goalies-game-table td[data-col="g93Sv"] {
+table.goalies-game-table th[data-col="g30Sv"],
+table.goalies-game-table td[data-col="g30Sv"],
+table.goalies-game-table th[data-col="g33Sv"],
+table.goalies-game-table td[data-col="g33Sv"] {
   border-left: 2.5px solid var(--navy-main);
 }
 
@@ -942,7 +1021,7 @@ table.game-subtable td[data-col="player"] {
 }
 
 table.game-subtable tbody tr[data-player] td:first-child {
-  box-shadow: inset 4px 0 0 var(--forward-stripe);
+  box-shadow: inset 4px 0 0 #d42a27;
 }
 
 table.game-subtable tbody tr[data-player="8"] td:first-child,
@@ -950,7 +1029,7 @@ table.game-subtable tbody tr[data-player="13"] td:first-child,
 table.game-subtable tbody tr[data-player="24"] td:first-child,
 table.game-subtable tbody tr[data-player="34"] td:first-child,
 table.game-subtable tbody tr[data-player="64"] td:first-child {
-  box-shadow: inset 4px 0 0 var(--defence-stripe);
+  box-shadow: inset 4px 0 0 #CA980F;
 }
 
 .subtable-empty {
@@ -960,7 +1039,6 @@ table.game-subtable tbody tr[data-player="64"] td:first-child {
   font-size: 0.88rem;
 }
 
-/* Coach's Corner view */
 .coaches-corner-view {
   display: flex;
   flex-direction: column;
@@ -1036,19 +1114,13 @@ table.game-subtable tbody tr[data-player="64"] td:first-child {
 }
 
 .cc-heading-pos {
-  color: var(--heading-pos);
+  color: #CA980F;
 }
 
-.cc-heading-focus {
-  color: var(--heading-focus);
-}
-
-.cc-heading-takeaways {
-  color: var(--heading-takeaways);
-}
-
+.cc-heading-focus,
+.cc-heading-takeaways,
 .cc-heading-practice {
-  color: var(--heading-practice);
+  color: #CA980F;
 }
 
 .cc-list {
@@ -1197,13 +1269,75 @@ table.game-subtable tbody tr[data-player="64"] td:first-child {
   font-size: 0.82rem;
 }
 
+.cc-goal-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+  margin: -0.15rem -0.3rem;
+  padding: 0.15rem 0.3rem;
+  cursor: pointer;
+}
+
+.cc-goal-link:hover,
+.cc-goal-link:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+table.scoring-table tbody tr.scoring-clip-row {
+  cursor: pointer;
+}
+
+table.scoring-table tbody tr.scoring-clip-row:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.scoring-goaltype {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.scoring-goaltype-text {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.scoring-clip-link,
+.scoring-clip-spacer {
+  flex: 0 0 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scoring-clip-link .cc-clip-img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.cc-clip-img {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 0.45rem;
+  vertical-align: middle;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
 .cc-empty {
   margin: 0;
   color: var(--muted);
   font-size: 0.88rem;
 }
 
-/* Hide the horizontal scrollbar on tables (swipe / trackpad / shift+wheel still scroll) */
 .table-wrap,
 .game-subtable-wrap {
   scrollbar-width: none;
@@ -1215,7 +1349,6 @@ table.game-subtable tbody tr[data-player="64"] td:first-child {
   display: none;
 }
 
-/* Sortable headers in the per-game player stats table */
 table.game-subtable thead th[data-sort-key] {
   cursor: pointer;
   user-select: none;
@@ -1234,7 +1367,6 @@ table.game-subtable .sub-sort-arrow {
   margin-left: 0.2rem;
 }
 
-/* Scoring summary inside the Game Details drawer */
 .game-drawer-content .cc-scoring-summary {
   margin: 0.85rem 0 0;
 }
@@ -1264,7 +1396,6 @@ table.game-subtable {
   min-width: 680px;
 }
 
-/* Access code gate */
 body.gate-locked > :not(#access-gate-overlay) {
   filter: blur(8px);
   pointer-events: none;
@@ -1372,9 +1503,9 @@ body.gate-locked > :not(#access-gate-overlay) {
   }
 
   img.team-logo {
-    height: 56px;
+    height: 50px;
     width: auto;
-    max-width: 72px;
+    max-width: 74px;
   }
 
   .brand-text h1 {
@@ -1383,22 +1514,50 @@ body.gate-locked > :not(#access-gate-overlay) {
 
   .cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin: 0.85rem 0;
+    gap: 0.45rem;
+    margin: 0.65rem 0;
   }
 
   .card {
-    padding: 0.65rem 0.5rem;
+    border-top-width: 3px;
+    padding: 0.4rem 0.45rem;
+    line-height: 1.15;
   }
 
   .card-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.02em;
+    font-size: 0.62rem;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
   }
 
   .card-value {
-    font-size: 1.15rem;
-    margin-top: 0.15rem;
+    font-size: 1rem;
+    margin-top: 0.1rem;
+    line-height: 1.15;
+  }
+
+.scope-bar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding: 0.4rem 0.45rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .scope-toggle-item {
+    gap: 0.22rem;
+    flex-shrink: 0;
+  }
+
+  .scope-toggle-label {
+    font-size: 0.66rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .scope-switch {
+    --sw-w: 28px;
+    --sw-h: 16px;
   }
 
   .tab-bar {
@@ -1513,7 +1672,6 @@ body.gate-locked > :not(#access-gate-overlay) {
     background-color: rgba(212, 42, 39, 0.22);
   }
 
-  /* Sticky first cell needs an opaque base, so layer the row tint on top of it */
   tr.game-row:hover td:first-child {
     background-image: linear-gradient(rgba(212, 42, 39, 0.22), rgba(212, 42, 39, 0.22));
   }
@@ -1599,21 +1757,172 @@ body.gate-locked > :not(#access-gate-overlay) {
     margin-bottom: 1.5rem;
   }
 }
-
-/* Mobile: no visible scrollbars anywhere, and no sideways page scroll */
+/* Mobile: keep the Game column as narrow as possible (ids are G1, T12, P29 at most) */
 @media (max-width: 640px) {
-  html,
-  body {
-    overflow-x: hidden;
-    overflow-x: clip;
+  .table-wrap table:not([data-tab="gameDetails"]) th[data-col="game"],
+  .table-wrap table:not([data-tab="gameDetails"]) td[data-col="game"],
+  table.goalies-game-table th[data-col="game"],
+  table.goalies-game-table td[data-col="game"],
+  table.scoring-table th[data-col="game"],
+  table.scoring-table td[data-col="game"] {
+    width: 2.4rem;
+    min-width: 0;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    white-space: nowrap;
   }
 
-  * {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  .table-wrap table[data-tab="gameDetails"] th[data-col="game"],
+  .table-wrap table[data-tab="gameDetails"] td[data-col="game"] {
+    width: 3.4rem;
+    white-space: nowrap;
+  }
+}
+
+/* Center everything in tables: the sort arrow no longer takes up layout space,
+   so header labels sit exactly in the middle of their columns. */
+th, td {
+  text-align: center;
+}
+
+.th-inner,
+table[data-tab="gameDetails"] .th-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.sort-arrow,
+table[data-tab="gameDetails"] .sort-arrow {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: auto;
+  margin-left: 0.25rem;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+table.game-subtable .th-row {
+  position: relative;
+}
+
+table.game-subtable .sub-sort-arrow {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-left: 0.15rem;
+  transform: translateY(-50%);
+}
+
+table.special-teams-mini-table td.st-label-cell {
+  text-align: center;
+}
+
+/* Game type pills (shown only when more than one game type is on screen) */
+:root {
+  --game-regular: #5b8dc9;
+  --game-tourneys: #9b6bdb;
+  --game-playoffs: #f08a24;
+}
+
+.game-pill {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.game-pill-regular { background: var(--game-regular); }
+.game-pill-tourneys { background: var(--game-tourneys); }
+.game-pill-playoffs { background: var(--game-playoffs); color: #0b1530; }
+
+.scope-legend {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 0.25rem;
+  gap: 1rem;
+  margin: -0.35rem 0 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.scope-legend.hidden { display: none; }
+
+.legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.legend-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+  .game-pill {
+    min-width: 0;
+    padding: 0.08rem 0.32rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Game Details expand arrow: Regular keeps the default blue */
+.expand-indicator-tourneys {
+  color: var(--game-tourneys);
+}
+
+.expand-indicator-playoffs {
+  color: var(--game-playoffs);
+}
+
+/* Mobile: the sticky first column drops its box-shadow, so draw the F/D bar with a background instead.
+   Yellow = forwards, sky blue = defence (same player numbers as the desktop rules above). */
+@media (max-width: 640px) {
+  tbody tr[data-player] td:first-child {
+    background-image: linear-gradient(to right, #d42a27 3px, transparent 3px);
   }
 
-  *::-webkit-scrollbar {
-    display: none;
+  tbody tr[data-player="8"] td:first-child,
+  tbody tr[data-player="13"] td:first-child,
+  tbody tr[data-player="24"] td:first-child,
+  tbody tr[data-player="34"] td:first-child,
+  tbody tr[data-player="64"] td:first-child {
+    background-image: linear-gradient(to right, #CA980F 3px, transparent 3px);
+  }
+}
+
+/* Mobile Scoring tab: the pinned first column must stay opaque, so lay the same green/red row tint over it
+   (a plain transparent cell would let the scrolled columns show through). */
+@media (max-width: 640px) {
+  table.scoring-table.goals-for-theme tbody tr td:first-child {
+    background-color: var(--navy-card);
+    background-image: linear-gradient(rgba(34, 197, 94, 0.14), rgba(34, 197, 94, 0.14));
+  }
+
+  table.scoring-table.goals-for-theme tbody tr:nth-child(even) td:first-child {
+    background-image: linear-gradient(rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.22));
+  }
+
+  table.scoring-table.goals-for-theme tbody tr:hover td:first-child {
+    background-image: linear-gradient(rgba(34, 197, 94, 0.32), rgba(34, 197, 94, 0.32));
+  }
+
+  table.scoring-table.goals-against-theme tbody tr td:first-child {
+    background-color: var(--navy-card);
+    background-image: linear-gradient(rgba(248, 113, 113, 0.16), rgba(248, 113, 113, 0.16));
+  }
+
+  table.scoring-table.goals-against-theme tbody tr:nth-child(even) td:first-child {
+    background-image: linear-gradient(rgba(248, 113, 113, 0.24), rgba(248, 113, 113, 0.24));
+  }
+
+  table.scoring-table.goals-against-theme tbody tr:hover td:first-child {
+    background-image: linear-gradient(rgba(248, 113, 113, 0.34), rgba(248, 113, 113, 0.34));
   }
 }
