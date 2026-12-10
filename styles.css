@@ -832,11 +832,13 @@ table.goalies-game-table tr.group-header-row th.ice-group-th:hover {
   letter-spacing: 0.04em;
 }
 
-table.goalies-game-table th[data-col="g30Sv"],
-table.goalies-game-table td[data-col="g30Sv"],
-table.goalies-game-table th[data-col="g33Sv"],
-table.goalies-game-table td[data-col="g33Sv"] {
-  border-left: 2.5px solid var(--navy-main);
+table.goalies-game-table th[data-col="g1Sv"],
+table.goalies-game-table td[data-col="g1Sv"],
+table.goalies-game-table th[data-col="g93Sv"],
+table.goalies-game-table td[data-col="g93Sv"],
+table.goalies-game-table tr.group-header-row th.ice-group-th,
+table.goalies-game-table tr.group-header-row th.ice-group-th:hover {
+  border-left: 2px solid var(--navy-dark);
 }
 
 table.goalies-game-table tr[data-result="WIN"],
