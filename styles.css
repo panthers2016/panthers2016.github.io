@@ -1946,3 +1946,33 @@ table.special-teams-mini-table td.st-label-cell {
     background-color: rgba(239, 68, 68, 0.17);
   }
 }
+
+/* Mobile: show the sort arrow under the header label, inside its own column
+   (the beside-the-label position spilled into the next column) */
+@media (max-width: 640px) {
+  .table-wrap thead th:not(.group-spacer-th):not(.ice-group-th) {
+    padding-bottom: 0.78rem;
+    vertical-align: middle;
+  }
+
+  .table-wrap thead tr.group-header-row th {
+    padding-bottom: 0.3rem;
+  }
+
+  .th-inner .sort-arrow,
+  table[data-tab="gameDetails"] .th-inner .sort-arrow {
+    left: 50%;
+    top: 100%;
+    margin: 0.08rem 0 0;
+    transform: translateX(-50%);
+    font-size: 0.55rem;
+  }
+
+  /* per-game player table inside the Game Details drawer: arrow sits beside the label */
+  table.game-subtable .sub-sort-arrow {
+    position: static;
+    transform: none;
+    margin-left: 0.12rem;
+    font-size: 0.5rem;
+  }
+}
