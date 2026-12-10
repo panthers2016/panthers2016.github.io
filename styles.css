@@ -1720,7 +1720,7 @@ body.gate-locked > :not(#access-gate-overlay) {
 
   table.scoring-table tr.group-header-row th.ice-group-th,
   table.scoring-table tr.group-header-row th.ice-group-th:hover {
-    font-size: 0.56rem;
+    font-size: 0.62rem;
     letter-spacing: 0.01em;
   }
 
@@ -1947,14 +1947,13 @@ table.special-teams-mini-table td.st-label-cell {
   }
 }
 
-/* Mobile: sort arrow stays to the right of the header label, on one line.
-   Header text is smaller so label + arrow fit inside the column. */
+/* Mobile: sort arrow stays to the right of the header label on one line.
+   Only the header that is currently sorted (the one showing the arrow) gets a smaller font,
+   so label + arrow fit in its column; all other headers keep their normal size. */
 @media (max-width: 640px) {
-  .table-wrap thead th:not(.ice-group-th):not(.group-spacer-th) {
-    font-size: 0.6rem;
-    letter-spacing: 0.01em;
-    padding-left: 0.3rem;
-    padding-right: 0.3rem;
+  .table-wrap thead th.sorted-col:not(.ice-group-th) {
+    font-size: 0.62rem;
+    letter-spacing: 0;
   }
 
   .table-wrap thead th .th-inner {
@@ -1966,7 +1965,7 @@ table.special-teams-mini-table td.st-label-cell {
     position: static;
     display: inline-block;
     transform: none;
-    margin: 0 0 0 0.15rem;
+    margin: 0 0 0 0.12rem;
     font-size: 0.5rem;
     vertical-align: middle;
   }
