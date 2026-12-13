@@ -1220,7 +1220,7 @@ function buildScoringTableHtml({
               let inner = c.key === "game" ? gameCellHtml(r.game) : escapeHtml(r[c.key] ?? "");
               if (c.key === "goalType" && hasAnyClip) {
                 const btn = clipUrl
-                  ? `<a class="scoring-clip-link" href="${escapeHtml(clipUrl)}" target="_blank" rel="noopener noreferrer" title="Watch goal clip" aria-label="Watch goal clip"><img class="cc-clip-img" src="./images/red-play-button.png" alt="" width="22" height="22" /></a>`
+                  ? `<a class="scoring-clip-link" href="${escapeHtml(clipUrl)}" target="_blank" rel="noopener noreferrer" title="Watch goal clip" aria-label="Watch goal clip"><img class="cc-clip-img" src="./images/red-white-play.png" alt="" width="22" height="22" /></a>`
                   : `<span class="scoring-clip-spacer" aria-hidden="true"></span>`;
                 inner = `<div class="scoring-goaltype"><span class="scoring-goaltype-text">${inner}</span>${btn}</div>`;
               }
@@ -1525,7 +1525,7 @@ function stripHash(v) {
 function wrapGoalClipLink(innerHtml, clipUrl) {
   const url = String(clipUrl || "");
   if (!url.startsWith("https://drive.google.com/")) return innerHtml;
-  return `<a class="cc-goal-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Watch goal clip" aria-label="Watch goal clip">${innerHtml}<img class="cc-clip-img" src="./images/red-play-button.png" alt="" width="22" height="22" /></a>`;
+  return `<a class="cc-goal-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Watch goal clip" aria-label="Watch goal clip">${innerHtml}<img class="cc-clip-img" src="./images/red-white-play.png" alt="" width="22" height="22" /></a>`;
 }
 
 function renderGameScoringSummary(scoringSummary) {
