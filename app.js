@@ -651,8 +651,7 @@ function resolveDataForToggles(raw, toggles) {
     summary: games,
     coachesCorner: {
       seasonAnalysis: (cc.seasons || {})[scopes.join("+")] || {},
-      // Coach's Corner game analyses cover Regular Season and Playoff games only (no tournaments).
-      games: [...(cc.games || [])].filter((g) => inScope(g) && scopeOfGame(g.game) !== "tourneys").reverse() // newest first
+      games: [...(cc.games || [])].filter(inScope).reverse() // newest first
     }
   };
 }
@@ -702,7 +701,8 @@ function syncScopeLegend() {
   const active = getActiveScopes(state.toggles);
   const names = { regular: "Regular", tourneys: "Tourneys", playoffs: "Playoffs" };
   legend.innerHTML = active.map((k) => `<span class="legend-item"><i class="legend-dot game-pill-${k}"></i>${names[k]}</span>`).join("");
-  legend.classList.toggle("hidden", active.length < 2);
+  const legendTabs = ["gameDetails", "scoring", "goalies", "summary"];
+  legend.classList.toggle("hidden", active.length < 2 || !legendTabs.includes(state.activeTab));
 }
 
 function syncScopeSwitchUi() {
@@ -1622,6 +1622,7 @@ function renderCoachesCornerView() {
               <div class="cc-game-title">
                 <span class="cc-game-num">Game ${escapeHtml(g.game)}</span>
                 <span class="cc-game-vs">vs ${escapeHtml(g.opponent)}</span>
+                ${teamLogoSrc(g.opponent) ? teamLogoHtml(g.opponent) : ""}
               </div>
               <div class="cc-game-meta">
                 <span class="cc-game-result ${resCls}">${escapeHtml(g.result || "")}</span>
@@ -1882,6 +1883,7 @@ els.tabButtons.forEach((btn) => {
     syncSpecialViewsVisibility();
     renderTable();
     syncMenuState();
+    syncScopeLegend();
   });
 });
 

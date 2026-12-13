@@ -2126,3 +2126,12 @@ table.special-teams-mini-table td.st-label-cell {
 .menu-btn {
   box-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 7px rgba(255, 255, 255, 0.45);
 }
+
+/* Coach's Corner: opponent logo after the team name */
+.cc-game-title { align-items: center; }
+.cc-game-title .team-logo-inline { height: 28px; max-width: 46px; margin-left: 0.1rem; }
+
+/* West Mall Lightning logo: half-strength glow */
+img.team-logo-inline[src*="west_mall_lightning"] {
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.48)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35));
+}
