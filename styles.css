@@ -2106,7 +2106,7 @@ table.special-teams-mini-table td.st-label-cell {
   max-width: 40px;
   object-fit: contain;
   vertical-align: middle;
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.7));
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.24)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.18));
 }
 
 @media (max-width: 640px) {
@@ -2133,5 +2133,5 @@ table.special-teams-mini-table td.st-label-cell {
 
 /* West Mall Lightning logo: half-strength glow */
 img.team-logo-inline[src*="west_mall_lightning"] {
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.48)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35));
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.12)) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.09));
 }
