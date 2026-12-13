@@ -112,7 +112,8 @@ const TEAM_LOGO_FILES = {
   wildcats: "whitby_wildcats.png",
   warriors: "stratford_warriors.jpg",
   bandits: "london_bandits.png",
-  sabres: "flamborough_sabres.jpg"
+  sabres: "flamborough_sabres.jpg",
+  nt: "north_toronto_NT.webp"
 };
 
 // Finds a team logo from an opponent name such as "TITANS" or "George Bell Titans".
